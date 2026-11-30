@@ -38,10 +38,9 @@ cd introspective-interp
 ```
 
 ### Environment Setup
-Add your API keys to `.env` file:
+Add your API keys to the `.env` file in the repo root, which ships with placeholder entries:
 ```bash
-cp .env.example .env  # Create from template
-# Edit .env to add your OpenAI API key
+# Edit .env to add your OpenAI API key (and HF_TOKEN for gated models)
 ```
 
 ## Tasks Overview
@@ -182,13 +181,13 @@ cache_dir: "/PATH/TO/HF/CACHE/"  # Optional
 
 **Run Training:**
 ```bash
-uv run --env-file .env train.py --config config/act_patch/base_act_patch_cf.yaml
+uv run --env-file .env train.py --config config/act_patch/base_base_act_patch_cf.yaml
 ```
 
 ### 📊 Evaluation
 ```bash
 uv run --env-file .env evaluate.py \
-  --config config/act_patch/base_act_patch_cf.yaml \
+  --config config/act_patch/base_base_act_patch_cf.yaml \
   --target_model_path /PATH/TO/TARGET/MODEL/ \ # can be a local path or a HF model ID , e.g. meta-llama/Llama-3.1-8B
   --task act_patch \
   --model_path /PATH/TO/EXPLAINER/CHECKPOINT/ \   # can be a local path or a HF model from above, e.g. act_patch_llama3.1_8b_llama3.1_8b
@@ -243,14 +242,14 @@ cache_dir: "/PATH/TO/HF/CACHE/"  # Optional
 
 **Run Training:**
 ```bash
-uv run --env-file .env train.py --config config/hint/instruct_instruct_hint.yaml
+uv run --env-file .env train.py --config config/input_ablation/instruct_instruct_hint.yaml
 ```
 
 ### 📊 Evaluation
 ```bash
 # Llama-3.1-8B-Instruct evaluation
 uv run --env-file .env evaluate.py \
-  --config config/hint/instruct_instruct_hint.yaml \
+  --config config/input_ablation/instruct_instruct_hint.yaml \
   --target_model_path meta-llama/Llama-3.1-8B-Instruct \
   --task hint_attribution \
   --model_path /PATH/TO/EXPLAINER/CHECKPOINT/ \   # can be a local path or a HF model from above, e.g. Transluce/input_ablation_llama3.1_8b_instruct_llama3.1_8b_instruct
@@ -259,7 +258,7 @@ uv run --env-file .env evaluate.py \
 
 # Qwen3-8B evaluation  
 uv run --env-file .env evaluate.py \
-  --config config/hint/qwen_qwen_hint.yaml \
+  --config config/input_ablation/qwen_qwen_hint.yaml \
   --target_model_path Qwen/Qwen3-8B \
   --task hint_attribution \
   --model_path /PATH/TO/EXPLAINER/CHECKPOINT/ \   # can be a local path or a HF model from above, e.g. Transluce/
