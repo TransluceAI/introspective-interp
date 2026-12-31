@@ -100,7 +100,7 @@ Correct rating: 5
 Now rate the following pair:
 
 Predicted: {predicted_label}
-Expected: {expected_label}
+Expected: {label}
 
 Return a number from 1 to 5 and nothing else."""
 
@@ -143,7 +143,7 @@ Return a number from 1 to 5 and nothing else."""
                 try:
                     score = content.strip().lower()
                     assert score in ["1", "2", "3", "4", "5"]
-                except ValueError:
+                except (ValueError, AssertionError):
                     print(f"Invalid response format from OpenAI: {content}")
                     score = "1"
             scores.append(score)
