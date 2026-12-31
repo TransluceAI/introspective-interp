@@ -275,27 +275,20 @@ class CausalExactMatchEvaluator(BaseEvaluator):
         if n == 0:
             return 0.0
 
-        # Calculate precision and recall
-        precision = tp / (tp + fp) if (tp + fp) > 0 else 0
-        recall = tp / (tp + fn) if (tp + fn) > 0 else 0
-
-        if precision == 0 or recall == 0:
-            return 0.0
-
         # Delta method approximation for F1 standard error
         # Treating tp, fp, fn as multinomial with probabilities p_tp, p_fp, p_fn
         p_tp = tp / n
         p_fp = fp / n
         p_fn = fn / n
 
-        # Partial derivatives of F1 with respect to tp, fp, fn
-        denom = (tp + fp) * (tp + fn) * (precision + recall)
+        # Partial derivatives of F1 = 2*p_tp / (2*p_tp + p_fp + p_fn) w.r.t. (p_tp, p_fp, p_fn)
+        denom = 2 * p_tp + p_fp + p_fn
         if denom == 0:
             return 0.0
 
-        df_dtp = 4 * fp * fn / (denom**2) * (tp + fp + tp + fn)
-        df_dfp = -4 * tp * fn / (denom**2) * (tp + fn)
-        df_dfn = -4 * tp * fp / (denom**2) * (tp + fp)
+        df_dtp = 2 * (p_fp + p_fn) / (denom**2)
+        df_dfp = -2 * p_tp / (denom**2)
+        df_dfn = -2 * p_tp / (denom**2)
 
         # Variance using delta method with multinomial covariances
         var_f1 = (
